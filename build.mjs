@@ -46,6 +46,7 @@ function Audience() {
     }).join('')}</ul></section>`;
 }
 
+const retail = committees.find(k => k.name === "Retail & Local Services");
 function CommitteeWheel() {
   const nodes=committees.map((committee,i)=>{
     const angle=2*Math.PI*i/committees.length;
@@ -55,19 +56,26 @@ function CommitteeWheel() {
     const atPole=step===0 || step===half;
     const mx=atPole?50:50+Math.sign(half-i)*(23+7*Math.sin(Math.PI*step/half));
     const my=5+90*step/half;
-    return {name:committee.name,x,y,mx,my};
+    return {name:committee.name,link:committee === retail ? committee.url : "/#top",x,y,mx,my};
   });
   const spokes=mobile=>`<svg class="spokes ${mobile?'compact':'full'}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n=>`<line x1="50" y1="50" x2="${mobile?n.mx:n.x}" y2="${mobile?n.my:n.y}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`;
   return `<section class="ecosystem pad" aria-labelledby="ecosystem-heading"><div class="wrap">
     ${kicker('Our committees')}<h2 id="ecosystem-heading">One Ecosystem, Many Committees</h2>
     <div class="wheel">${spokes(false)}${spokes(true)}
       <a class="wheel-hub" href="/#top" aria-label="TGBF home">${picture('large')}</a>
-      <ul>${nodes.map(n=>`<li style="--x:${n.x}%;--y:${n.y}%;--mx:${n.mx}%;--my:${n.my}%"><a href="/#top" aria-label="${n.name}, return to Home">${n.name}</a></li>`).join('')}</ul>
+      <ul>${nodes.map(n=>`<li style="--x:${n.x}%;--y:${n.y}%;--mx:${n.mx}%;--my:${n.my}%"><a href="${n.link}" aria-label="${n.link === "/#top" ? n.name + ", return to Home" : n.name}">${n.name}</a></li>`).join('')}</ul>
     </div>
     <a class="text-link" href="/committees/">Explore the committee directory</a>
   </div></section>`;
 }
 
+function RetailFeature() {
+  return `<section id="retail-and-local-services" class="ivory pad" aria-labelledby="retail-heading"><div class="wrap">
+    ${kicker('Committee spotlight')}<h2 id="retail-heading">${esc(retail.name)}</h2>
+    <p>Whether you run a shop, teach dance, tutor students or coach a swim team, this committee brings local business owners together to share how they price their offerings, reach customers and earn repeat business.</p>
+    <a class="text-link" href="${retail.url}">Explore Retail &amp; Local Services</a>
+  </div></section>`;
+}
 function About(){return `<section id="about" class="ivory pad"><div class="wrap"><div class="about-grid"><div>${SectionHeading(c.about)}<p class="subtitle">${c.about.subtitle}</p><p>${c.about.intro}</p></div><img class="about-img" loading="lazy" src="/assets/about.jpg" alt="Colleagues discussing their work around a shared table" width="700" height="480"></div>${Audience()}</div></section>`;}
 function BenefitCard([name,...items],i){return `<article class="benefit">${icon(['growth','book','startup','people'][i])}<h3>${name}</h3>${list(items)}</article>`;}
 function Benefits(){return `<section id="benefits" class="pad"><div class="wrap">${SectionHeading(c.benefits)}<div class="four">${c.benefits.items.map(BenefitCard).join('')}</div><h3 class="strip-heading">${c.benefits.strip}</h3><div class="outcomes four">${c.benefits.outcomes.map(([title,desc])=>`<article><h4>${title}</h4><p>${desc}</p></article>`).join('')}</div></div></section>`;}
@@ -158,7 +166,7 @@ function Contact(){
   return `<section class="pad"><div class="wrap contact-grid"><article><h2>Membership enquiries</h2><p>Use the founding membership interest form to introduce yourself and share how you would like to participate.</p>${button('Membership interest form','/membership/#join')}</article><article><h2>General enquiries</h2>${ContactDetails()}</article></div></section>`;
 }
 const routes = [
-  {url:'/',title:c.name,body:Hero()+About()+Vision()+Mission()+CommitteeWheel()+WomenFeature()+AnnualSummit()},
+  {url:'/',title:c.name,body:Hero()+About()+Vision()+Mission()+CommitteeWheel()+WomenFeature()+RetailFeature()+AnnualSummit()},
   {url:'/vision-mission/',title:'Vision & Mission',description:c.about.intro,body:PageIntro('Vision & Mission',c.about.subtitle)+'<nav class="section-index" aria-label="On this page"><div class="wrap"><a href="#about">Who we are</a><a href="#vision">Our vision</a><a href="#mission">Our mission</a><a href="#legal-governance">Legal &amp; Governance</a></div></nav>'+About()+Vision(false)+Mission()+Leadership("Legal & Governance","Legal & Governance Leadership","legal-governance")},
   {url:'/committees/',title:'Committees',body:PageIntro('Committees','Explore the proposed committees and the work each could lead as the forum takes shape.')+Directory()},
   ...committees.map(k=>({url:k.url,title:k.name,description:k.remit+'. Explore the proposed priorities of this TGBF committee.',body:Committee(k)})),
