@@ -316,27 +316,27 @@ export const committeeRecords = [
     ]
   },
   {
-    "name": "Retail Business",
-    "remit": "Starting and growing a retail business",
+    "name": "Retail & Local Services",
+    "remit": "Starting and growing shops and service businesses",
     "focus": [
-      "Understand your shopper",
-      "Plan a first assortment",
-      "Choose a sales channel"
+      "Understand local demand",
+      "Price a product or service",
+      "Reach your first customers"
     ],
     "profile": {
-      "purpose": "Retail founders could compare how products reach shelves, how customers choose what to buy and how owners balance stock, pricing and cash flow.",
+      "purpose": "A shop owner choosing what to stock and a swim instructor planning a first class face a similar question. Will enough people nearby pay for what they offer? This committee would bring owners together to compare how they test demand, set prices and earn repeat business.",
       "activities": [
-        "Explore the difference between a customer enquiry and a completed sale.",
-        "Compare supplier terms, quantities and product margins.",
-        "Discuss what changes when selling online, at a market or through a store."
+        "Talk with potential customers about what they buy, which classes they attend and what is missing nearby.",
+        "Compare the costs behind a product sale, a tutoring session or a group lesson.",
+        "Try a small launch, such as a pop-up shop or a trial class, and track how many customers return."
       ],
-      "people": "Retailers, e-commerce founders, merchants, suppliers and first-time shop owners.",
-      "invitation": "Tell us what you sell or which sales channel you want to try."
+      "people": "Shop owners, online retailers, tutors, dance teachers, sports coaches, swim school operators and people preparing to start a local business.",
+      "invitation": "Tell us about the product you sell or the service you offer, and one question you would like to discuss with other owners."
     },
     "session": [
-      "Plan a first product range",
-      "Work from a sample inventory budget to choose a small assortment and decide how to test demand.",
-      "A starter buying plan and a simple way to track sales."
+      "Plan a first sale or booking",
+      "Choose one product, class or service. Estimate the cost of delivering it and work out how many sales or bookings would cover that cost.",
+      "A trial price and a small launch plan you can test with local customers."
     ]
   },
   {

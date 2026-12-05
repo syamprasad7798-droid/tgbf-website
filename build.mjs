@@ -174,6 +174,7 @@ for (const route of routes) {
 
 // Preserve bookmarks when sections are combined or retired.
 const redirects = {
+  '/committees/retail-business/':'/committees/retail-and-local-services/',
   '/committees/women-entrepreneurs/':'/committees/women-in-business/',
   '/committees/business-and-entrepreneurship/':'/committees/',
   '/committees/startup-and-innovation/':'/committees/',
