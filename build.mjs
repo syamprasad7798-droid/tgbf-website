@@ -73,6 +73,20 @@ function BenefitCard([name,...items],i){return `<article class="benefit">${icon(
 function Benefits(){return `<section id="benefits" class="pad"><div class="wrap">${SectionHeading(c.benefits)}<div class="four">${c.benefits.items.map(BenefitCard).join('')}</div><h3 class="strip-heading">${c.benefits.strip}</h3><div class="outcomes four">${c.benefits.outcomes.map(([title,desc])=>`<article><h4>${title}</h4><p>${desc}</p></article>`).join('')}</div></div></section>`;}
 function Guidance(){return `<section class="dark pad"><div class="wrap guidance"><div>${SectionHeading(c.guidance)}<p>${c.guidance.intro}</p><div class="actions">${button(c.guidance.request,'#join','gold','data-need="Mentorship"')}${button(c.guidance.mentor,'#join','outline','data-role="Mentor"')}</div></div><aside>${icon('people')}<p>${c.guidance.placeholder}</p></aside></div></section>`;}
 function EventCard(name,i){return `<article class="event"><div class="event-img" ${i<3?`style="background-image:url('/assets/event-${i+1}.jpg')"`:''}>${i<3?'':icon(['globe','startup','people','book'][i-3])}</div><div class="event-text"><h3>${name}</h3><p>${icon('calendar')}${c.events.date}</p></div></article>`;}
+function AnnualSummit() {
+  return `<section id="annual-summit" class="ivory pad" aria-labelledby="summit-title">
+    <div class="wrap about-grid">
+      <div>
+        ${kicker('Planned annual gathering')}
+        <h2 id="summit-title">Annual Summit</h2>
+        <p>What does it take to find your first customers or enter a new market? At the proposed TGBF Annual Summit, founders, students and investors would share what they’ve tried and work through questions like these together.</p>
+        <p><strong>Date and location to be announced.</strong></p>
+        <a class="text-link" href="/committees/annual-summit/">Explore the summit committee</a>
+      </div>
+      <img class="about-img" src="/assets/event-1.jpg" alt="" width="700" height="480" loading="lazy">
+    </div>
+  </section>`;
+}
 function Events(){return `<section id="events" class="pad"><div class="wrap">${SectionHeading(c.events)}<div class="events-head"><p>${c.events.intro}</p><div class="controls"><button aria-label="${c.ui.previous}" id="prev">‹</button><button aria-label="${c.ui.next}" id="next">›</button></div></div><div class="rail" role="region" aria-label="${c.events.title}" tabindex="0">${c.events.items.map(EventCard).join('')}</div></div></section>`;}
 function JoinForm(){const f=c.form;const input=(key,type,auto,required=true)=>`<label>${f[key]}<input type="${type}" name="${key}" autocomplete="${auto}" ${required?'required':''}></label>`;return `<section class="dark pad" id="join"><div class="wrap join-grid"><div>${SectionHeading(c.join)}<p>${c.join.intro}</p><div class="chips">${c.join.roles.map(r=>`<button type="button" data-role="${r}">${r}</button>`).join('')}</div><h3>${c.join.end}</h3><p>${c.join.verbs}</p></div><form id="membership" class="form" action="/api/join" method="post"><h3>${f.heading}</h3><p data-preview>${f.preview}</p><div class="fields"><label class="wide">Membership plan<select name="plan" required><option value="">Select a plan</option>${membershipPlans.map(plan=>`<option value="${plan.name}">${plan.name} — ${plan.price} USD ${plan.term}</option>`).join('')}</select></label>${input('name','text','name')}${input('email','email','email')}${input('phone','tel','tel')}${input('location','text','off')}<label>${f.role}<select required name="role">${options(c.join.roles)}</select></label>${input('company','text','organization',false)}<label class="wide">${f.need}<select name="need" required>${options(c.join.needs)}</select></label><label class="wide">${f.message}<textarea name="message" rows="3"></textarea></label></div><label class="check"><input type="checkbox" name="consent" required>${f.consent}</label><button class="btn gold">${f.submit}</button><p role="status"></p></form></div></section>`;}
 function ContactDetails(){
@@ -144,12 +158,12 @@ function Contact(){
   return `<section class="pad"><div class="wrap contact-grid"><article><h2>Membership enquiries</h2><p>Use the founding membership interest form to introduce yourself and share how you would like to participate.</p>${button('Membership interest form','/membership/#join')}</article><article><h2>General enquiries</h2>${ContactDetails()}</article></div></section>`;
 }
 const routes = [
-  {url:'/',title:c.name,body:Hero()+About()+Vision()+Mission()+CommitteeWheel()+WomenFeature()},
+  {url:'/',title:c.name,body:Hero()+About()+Vision()+Mission()+CommitteeWheel()+WomenFeature()+AnnualSummit()},
   {url:'/vision-mission/',title:'Vision & Mission',description:c.about.intro,body:PageIntro('Vision & Mission',c.about.subtitle)+'<nav class="section-index" aria-label="On this page"><div class="wrap"><a href="#about">Who we are</a><a href="#vision">Our vision</a><a href="#mission">Our mission</a><a href="#legal-governance">Legal &amp; Governance</a></div></nav>'+About()+Vision(false)+Mission()+Leadership("Legal & Governance","Legal & Governance Leadership","legal-governance")},
   {url:'/committees/',title:'Committees',body:PageIntro('Committees','Explore the proposed committees and the work each could lead as the forum takes shape.')+Directory()},
   ...committees.map(k=>({url:k.url,title:k.name,description:k.remit+'. Explore the proposed priorities of this TGBF committee.',body:Committee(k)})),
   {url:'/membership/',title:'Membership',body:PageIntro('Founding Membership','Help students, founders and business owners learn from one another.')+Pricing()+Benefits()+Guidance()+JoinForm()},
-  {url:'/events/',title:'Events',body:PageIntro('Events','Explore the gatherings proposed for founders, investors, students and industry leaders.')+Events()},
+  {url:'/events/',title:'Events',body:PageIntro('Events','Explore the gatherings proposed for founders, investors, students and industry leaders.')+AnnualSummit()+Events()},
   {url:'/contact/',title:'Contact',body:PageIntro('Contact','Get in touch about founding membership, mentorship or committee participation.')+Contact()}
 ];
 for (const route of routes) {
