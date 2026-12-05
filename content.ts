@@ -27,6 +27,7 @@ export const content = {
 
 export const pages = {
   nav: [["Home","/"],["Vision & Mission","/vision-mission/"],["Committees","/committees/"],["Membership","/membership/"],["Events","/events/"],["Contact","/contact/"]],
+  founder: {name:"Srinivasulu Mupparaju", title:"Founder and CEO of RealOneInvest · Member of Forbes Business Council", intro:"Srinivasulu “Srini” Mupparaju is a healthcare investor, the founder and CEO of RealOneInvest, and a 2026 member of Forbes Business Council. He started the Telugu Global Business Forum to bring people together and help them build businesses."},
   mission: [
     "Give aspiring founders a place to exchange ideas with people who have started businesses.",
     "Help founders test an idea and understand the first decisions involved in starting a company.",
@@ -122,7 +123,7 @@ export const committeeRecords = [
     ]
   },
   {
-    "name": "Women Entrepreneurs",
+    "name": "Women in Business",
     "remit": "Encouraging more women to start and grow their own businesses",
     "focus": [
       "Explore a business idea",
@@ -391,4 +392,4 @@ export const committeeRecords = [
 export const officerRoles = ["Chairperson", "Vice Chair", "Secretary", "Treasurer"];
 // Key confirmed officers by committee name, then role, using { name, photo }.
 export const officers = {};
-export const membershipPlans = [{name:"Annual", price:"$99", term:"per year"}, {name:"Lifetime", price:"$9,999", term:"one-time"}];
+export const membershipPlans = [{name:"Annual", price:"$99", term:"per year"}, {name:"Lifetime", price:"$999", term:"one-time"}];

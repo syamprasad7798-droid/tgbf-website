@@ -26,4 +26,4 @@ The site includes Home, Vision & Mission (including About), a committee director
 
 The website uses illustrative Unsplash photography. The hero shows a city avenue, the introduction shows colleagues working together, and event cards show a conference audience, a workshop and an office meeting. These images illustrate the proposed programs. Original image IDs, in that order, are `photo-1519501025264-65ba15a82390`, `photo-1521737711867-e3b97375f902`, `photo-1540575467063-178a50c2df87`, `photo-1531482615713-2afd69097998` and `photo-1556761175-b413da4baf72`.
 
-Women Entrepreneurs committee photograph by Walls.io via [Pexels](https://www.pexels.com/photo/women-sitting-in-a-boardroom-and-talking-during-a-business-meeting-15543044/).
+Women in Business committee photograph by Walls.io via [Pexels](https://www.pexels.com/photo/women-sitting-in-a-boardroom-and-talking-during-a-business-meeting-15543044/).

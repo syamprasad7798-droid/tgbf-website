@@ -106,7 +106,7 @@ function Mission() {
 function PageIntro(title, intro, parent) {
   return `<section class="page-intro dark"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${parent?'<span>/</span><a href="/committees/">Committees</a>':''}</nav><h1>${title}</h1><p>${intro}</p></div></section>`;
 }
-const womenCommittee = committees.find(k => k.name === 'Women Entrepreneurs');
+const womenCommittee = committees.find(k => k.name === 'Women in Business');
 
 function WomenDiscussionPhoto() {
   return '<img class="women-discussion" loading="lazy" src="/assets/women-entrepreneurs-discussion.webp" width="1200" height="800" alt="Three women seated around a conference table discussing documents together">';
@@ -114,7 +114,7 @@ function WomenDiscussionPhoto() {
 function WomenFeature() {
   return `<section class="women-feature pad" aria-labelledby="women-heading"><div class="wrap women-panel">
     ${WomenDiscussionPhoto()}
-    <div>${kicker('Committee spotlight')}<h2 id="women-heading">Women Entrepreneurs Committee</h2>
+    <div>${kicker('Committee spotlight')}<h2 id="women-heading">Women in Business Committee</h2>
     <p>${womenCommittee.profile.spotlight}</p>
     ${button('Explore the women’s committee',womenCommittee.url)}</div>
   </div></section>`;
@@ -145,7 +145,7 @@ function Directory(){
 function Committee(k){
   const {purpose,activities,people,invitation}=k.profile;
   const [session,format,takeaway]=k.session;
-  const title=k===womenCommittee?'Women Entrepreneurs Committee':k.name;
+  const title=k===womenCommittee?'Women in Business Committee':k.name;
   return PageIntro(title,k.remit,true)+`<section class="pad"><div class="wrap profile-purpose${k===womenCommittee?' women-purpose':''}">${k===womenCommittee?WomenDiscussionPhoto():''}<h2>Our purpose</h2><p>${purpose}</p></div></section>
     <section class="pad ivory"><div class="wrap"><h2>Proposed activities</h2><div class="mission-grid profile-activities">
     ${k.focus.map((heading,i)=>`<article><h3>${heading}</h3><p>${activities[i]}</p></article>`).join('')}
@@ -174,6 +174,7 @@ for (const route of routes) {
 
 // Preserve bookmarks when sections are combined or retired.
 const redirects = {
+  '/committees/women-entrepreneurs/':'/committees/women-in-business/',
   '/committees/business-and-entrepreneurship/':'/committees/',
   '/committees/startup-and-innovation/':'/committees/',
   '/committees/investments-and-funding/':'/committees/', 
