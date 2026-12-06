@@ -26,7 +26,7 @@ export const content = {
 };
 
 export const pages = {
-  nav: [["Home","/"],["Vision & Mission","/vision-mission/"],["Committees","/committees/"],["Membership","/membership/"],["Events","/events/"],["Contact","/contact/"]],
+  nav: [["Home","/"],["Committees","/committees/"],["Membership","/membership/"],["Events","/events/"],["Contact","/contact/"]],
   founder: {name:"Srinivasulu Mupparaju", title:"Founder and CEO of RealOneInvest · Member of Forbes Business Council", intro:"Srinivasulu “Srini” Mupparaju is a healthcare investor, the founder and CEO of RealOneInvest, and a 2026 member of Forbes Business Council. He started the Telugu Global Business Forum to bring people together and help them build businesses."},
   mission: [
     "Give aspiring founders a place to exchange ideas with people who have started businesses.",

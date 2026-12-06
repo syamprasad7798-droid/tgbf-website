@@ -37,7 +37,7 @@ const SectionHeading = item=>`${kicker(item.kicker)}<h2>${item.title}</h2>`;
 const list = items=>`<ul>${items.map(t=>`<li>${t}</li>`).join('')}</ul>`;
 const options = items=>`<option value="">${c.form.choose}</option>${items.map(i=>`<option>${i}</option>`).join('')}`;
 function Header(current){return `<a class="skip" href="#main">${c.ui.skip}</a><header><div class="wrap head">${brand()}<nav aria-label="Main">${menuLinks(current)}</nav>${button(c.hero.join,'/membership/#join')}<button class="menu" aria-controls="mobile-nav" aria-expanded="false">${c.ui.menu}<i></i></button></div><nav id="mobile-nav" aria-label="Mobile" hidden>${menuLinks(current)}${button(c.hero.join,'/membership/#join')}</nav></header>`;}
-function Hero(){return `<section id="home" class="hero"><div class="wrap hero-grid"><div class="hero-type">${kicker(c.hero.kicker)}<h1>${c.hero.first}<br><em>${c.hero.second}</em></h1><p class="tagline">${c.tagline}</p><div class="actions">${button(c.hero.join,'/membership/#join')}${button('Explore Our Vision','/vision-mission/','outline')}</div></div><div class="seal-stage"><div class="orbit"></div>${picture('large',c.name+' emblem')}</div><a class="scroll" href="#about"><span aria-hidden="true">↓</span>${c.ui.scroll}</a></div></section>`;}
+function Hero(){return `<section id="home" class="hero"><div class="wrap hero-grid"><div class="hero-type">${kicker(c.hero.kicker)}<h1>${c.hero.first}<br><em>${c.hero.second}</em></h1><p class="tagline">${c.tagline}</p><div class="actions">${button(c.hero.join,'/membership/#join')}${button('Explore Our Vision','#vision','outline')}</div></div><div class="seal-stage"><div class="orbit"></div>${picture('large',c.name+' emblem')}</div><a class="scroll" href="#about"><span aria-hidden="true">↓</span>${c.ui.scroll}</a></div></section>`;}
 function Audience() {
   return `<section class="audience" aria-labelledby="audience-title"><h3 id="audience-title">${c.about.together}</h3>
     <ul class="audience-grid">${c.about.audience.map((name,i)=>{
@@ -104,8 +104,8 @@ function ContactDetails(){
 function Footer(){const f=c.footer;return `<footer id="contact"><div class="wrap"><div class="footer-grid"><div>${brand()}<p>${f.tagline}</p><p>${f.description}</p></div><div><h3>${f.links}</h3><nav aria-label="Footer">${links()}</nav></div><div><h3>${f.contact}</h3>${ContactDetails()}<small>${f.soon}</small><div class="social">${f.social.map(n=>`<span role="img" title="${n}" aria-label="${n}">${icon(n.toLowerCase())}</span>`).join('')}</div></div><form id="newsletter" action="/api/newsletter" method="post"><h3>${f.newsletter}</h3><label>${f.email}<input type="email" name="email" autocomplete="email" required></label><button class="btn outline">${f.signup}</button><p role="status"></p></form></div><div class="copyright">${f.copyright}<a href="#top">${c.ui.top}</a></div></div></footer>`;}
 function layout({url,title,body,description=c.description}) {return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | TGBF</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${base}${url}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${base}${url}"><meta property="og:image" content="${base}/assets/social.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:image" content="${base}/assets/social.jpg"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:c.name,alternateName:c.brand,description:c.description,url:base,logo:base+'/assets/tgbf-logo.png'})}</script></head><body id="top">${Header(url)}<main id="main">${body}</main>${Footer()}<script type="module" src="/app.js"></script></body></html>`;
 }
-function Vision(showLink=true) {
-  return `<section id="vision" class="vision-band dark pad"><div class="wrap">${kicker("Our Vision")}<h2>${c.principles[0][1][0]}</h2>${showLink?'<a class="text-link" href="/vision-mission/">Read our full vision <span aria-hidden="true">→</span></a>':''}</div></section>`;
+function Vision() {
+  return `<section id="vision" class="vision-band dark pad"><div class="wrap">${kicker("Our Vision")}<h2>${c.principles[0][1][0]}</h2></div></section>`;
 }
 function Mission() {
   const icons = ['growth','startup','people','book','globe','book'];
@@ -167,7 +167,6 @@ function Contact(){
 }
 const routes = [
   {url:'/',title:c.name,body:Hero()+About()+Vision()+Mission()+CommitteeWheel()+WomenFeature()+RetailFeature()+AnnualSummit()},
-  {url:'/vision-mission/',title:'Vision & Mission',description:c.about.intro,body:PageIntro('Vision & Mission',c.about.subtitle)+'<nav class="section-index" aria-label="On this page"><div class="wrap"><a href="#about">Who we are</a><a href="#vision">Our vision</a><a href="#mission">Our mission</a><a href="#legal-governance">Legal &amp; Governance</a></div></nav>'+About()+Vision(false)+Mission()+Leadership("Legal & Governance","Legal & Governance Leadership","legal-governance")},
   {url:'/committees/',title:'Committees',body:PageIntro('Committees','Explore the proposed committees and the work each could lead as the forum takes shape.')+Directory()},
   ...committees.map(k=>({url:k.url,title:k.name,description:k.remit+'. Explore the proposed priorities of this TGBF committee.',body:Committee(k)})),
   {url:'/membership/',title:'Membership',body:PageIntro('Founding Membership','Help students, founders and business owners learn from one another.')+Pricing()+Benefits()+Guidance()+JoinForm()},
@@ -187,7 +186,8 @@ const redirects = {
   '/committees/business-and-entrepreneurship/':'/committees/',
   '/committees/startup-and-innovation/':'/committees/',
   '/committees/investments-and-funding/':'/committees/', 
-  '/about/':'/vision-mission/#about',
+  '/about/':'/#about',
+  '/vision-mission/':'/#vision',
   '/chapters/':'/',
   '/committees/marketing-and-partnerships/':'/committees/',
   '/committees/young-entrepreneurs/':'/committees/student-and-young-entrepreneurs/',
