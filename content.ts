@@ -406,6 +406,7 @@ export const sponsorship = {
     ["Share your expertise", "Propose a speaker who can help founders solve a specific business problem."],
     ["Support new and women entrepreneurs", "Help create mentoring sessions and peer discussions for first-time founders and women in business."]
   ],
+  placeholderGroup: "Tentative sponsor logos by tier", placeholder: "Logo placeholder",
   tiersTitle: "Annual sponsorship tiers", price: "[price to be confirmed]",
   tiers: [
     ["Title","Support the forum’s annual programme as a whole."],

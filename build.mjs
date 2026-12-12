@@ -169,8 +169,20 @@ function SponsorCards(items) {
   return `<div class="sponsor-cards">${items.map(([title,description]) =>
     `<article class="benefit"><h3>${esc(title)}</h3><p>${esc(description)}</p></article>`).join('')}</div>`;
 }
+function SponsorMarks() {
+  const symbols = {
+    Title: '<path d="m5 12 5 4 6-10 6 10 5-4-3 12H8zM9 28h14"/>',
+    Platinum: '<path d="m4 12 6-6h12l6 6-12 15zM4 12h24M10 6l6 21 6-21"/>',
+    Gold: '<circle cx="16" cy="16" r="6"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5M6 6l4 4m12 12 4 4M6 26l4-4M22 10l4-4"/>',
+    Silver: '<path d="m4 23 10-16 5 8 3-5 7 13zM10 17l4-2 3 2"/>',
+    'Community Partner': '<circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/>'
+  };
+  return `<ul class="sponsor-marks" aria-label="${s.placeholderGroup}">${s.tiers.map(([name]) =>
+    `<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${symbols[name]}</svg>
+    <strong>${esc(name)}</strong><small>${s.placeholder}</small></li>`).join('')}</ul>`;
+}
 function SponsorBand() {
-  return `<section class="ivory sponsor-band"><div class="wrap"><div><h2>${s.title}</h2><p>${s.value}</p></div>${button(s.opportunities,'/sponsorship/')}</div></section>`;
+  return `<section class="ivory sponsor-band"><div class="wrap"><div><h2>${s.title}</h2><p>${s.value}</p></div>${button(s.opportunities,'/sponsorship/')}${SponsorMarks()}</div></section>`;
 }
 function SponsorForm() {
   const fields = [['name',c.form.name,'text','name'],['company',c.form.company.replace(' (optional)',''),'text','organization'],['email',c.form.email,'email','email'],['phone',c.form.phone,'tel','tel'],['country',s.country,'text','country-name']];
@@ -192,7 +204,7 @@ function Sponsorship() {
   const hero=`<section class="page-intro dark"><div class="wrap">${kicker('Sponsorship')}<h1>${s.title}</h1><p>${s.value}</p><div class="actions">${button(s.enquire,'#enquiry')}${button(s.opportunities,'#opportunities','outline')}</div></div></section>`;
   return hero
     +section(s.whyTitle,`<p>${s.note}</p>`+SponsorCards(s.reasons))
-    +section(s.tiersTitle,`<div class="sponsor-cards tiers">${s.tiers.map(([name,about])=>`<article class="benefit"><h3>${name}</h3><p>${about}</p><strong>${s.price}</strong></article>`).join('')}</div>`+comparison,'ivory','opportunities')
+    +section(s.tiersTitle,SponsorMarks()+`<div class="sponsor-cards tiers">${s.tiers.map(([name,about])=>`<article class="benefit"><h3>${name}</h3><p>${about}</p><strong>${s.price}</strong></article>`).join('')}</div>`+comparison,'ivory','opportunities')
     +section(s.eventsTitle,SponsorCards(c.events.items.map(name=>[name,c.events.date])),'','sponsor-event')
     +section(s.programsTitle,SponsorCards(s.programs),'ivory')
     +section(s.extrasTitle,list(s.extras))
