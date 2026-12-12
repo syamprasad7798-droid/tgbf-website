@@ -112,20 +112,25 @@ header{position:fixed;inset:0 0 auto;z-index:9;color:white;background:linear-gra
 .table-hint{display:none}
 @media(max-width:64rem){.table-hint{display:block;margin-top:1.5rem}}
 
-/* Tier labels and logo links share the same layout on Home and Sponsorship. */
-.sponsor-showcase{background:var(--ivory);text-align:center}
+/* Shared sponsor gallery on the homepage and sponsorship page. */
+.sponsor-showcase{background:linear-gradient(180deg,var(--ivory),white);text-align:center}
 .sponsor-showcase h2{margin-bottom:.6rem}
 .sponsor-showcase .wrap>p{color:var(--slate);margin-bottom:2rem}
-.sponsor-tier{border-top:1px solid var(--hair);padding:1.25rem 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
-.sponsor-tier h3{font:600 1.15rem/1.3 var(--heading);color:var(--navy);margin:0}
-.sponsor-tier ul{width:100%;display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;padding:0;margin:0;list-style:none}
-.sponsor-tier .named-sponsors{flex-direction:column;align-items:center}
-.sponsor-tier li{width:clamp(8.5rem,13vw,11.5rem)}
-.sponsor-brand,.sponsor-vacancy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;min-height:6.8rem;text-align:center;background:white;border:1px solid var(--cloud);border-radius:6px}
-.sponsor-brand{padding:.7rem;text-decoration:none;color:var(--navy);font-weight:600}
-.sponsor-brand img{width:100%;height:3.2rem;object-fit:contain}
-.sponsor-tier:first-of-type .sponsor-brand{min-height:8rem}
-.sponsor-brand:hover,.sponsor-brand:focus-visible{border-color:var(--antique);text-decoration:underline}
-.sponsor-vacancy{border-style:dashed;background:transparent;color:var(--slate);font-size:.9rem}
-.sponsor-vacancy span{color:var(--antique);font-size:1.7rem;line-height:1}
-@media(max-width:45rem){.sponsor-tier li{width:min(11.5rem,calc(50% - .375rem))}}
+.sponsor-tier{padding:1.5rem 0;text-align:center}
+.sponsor-tier h3{display:flex;align-items:center;justify-content:center;gap:.85rem;color:var(--navy);margin:0 0 1rem;font:600 1.2rem/1.3 var(--heading)}
+.sponsor-tier h3::before,.sponsor-tier h3::after{content:"";width:clamp(1.5rem,5vw,4rem);height:1px;background:var(--gold)}
+.sponsor-tier ul{display:flex;gap:.85rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.4rem .4rem .9rem;margin:0;list-style:none}
+.sponsor-tier li{flex:0 0 clamp(8rem,14vw,11rem);scroll-snap-align:center}
+.sponsor-tier li:first-child{margin-inline-start:auto}
+.sponsor-tier li:last-child{margin-inline-end:auto}
+.sponsor-brand,.sponsor-vacancy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;border:1px solid var(--cloud);border-radius:.75rem;min-height:7rem}
+.sponsor-brand{height:100%;padding:.9rem;background:white;color:var(--navy);font-weight:600;text-decoration:none;box-shadow:0 3px 10px #13294b0c}
+.sponsor-brand img{width:100%;height:3.3rem;object-fit:contain}
+.sponsor-brand:hover,.sponsor-brand:focus-visible{border-color:var(--gold);box-shadow:0 4px 12px #13294b1c;text-decoration:underline}
+.sponsor-tier:first-of-type{background:var(--navy);border-radius:1rem;padding:1.7rem .75rem 1rem}
+.sponsor-tier:first-of-type h3{color:var(--bright)}
+.sponsor-tier:first-of-type li{flex-basis:min(15rem,90%)}
+.sponsor-tier:first-of-type img{height:4.2rem}
+.sponsor-vacancy{border-style:dashed;background:var(--ivory);color:var(--slate);font-size:.9rem}
+.sponsor-vacancy span{color:var(--antique);font-size:1.55rem;line-height:1}
+@media(max-width:45rem){.sponsor-tier li{flex-basis:min(10rem,44%)}}
