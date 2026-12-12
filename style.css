@@ -113,12 +113,13 @@ header{position:fixed;inset:0 0 auto;z-index:9;color:white;background:linear-gra
 @media(max-width:64rem){.table-hint{display:block;margin-top:1.5rem}}
 
 /* Tier labels and logo links share the same layout on Home and Sponsorship. */
-.sponsor-showcase{background:var(--ivory)}
+.sponsor-showcase{background:var(--ivory);text-align:center}
 .sponsor-showcase h2{margin-bottom:.6rem}
 .sponsor-showcase .wrap>p{color:var(--slate);margin-bottom:2rem}
-.sponsor-tier{border-top:1px solid var(--hair);padding:1.25rem 0;display:grid;text-align:center;gap:1rem}
+.sponsor-tier{border-top:1px solid var(--hair);padding:1.25rem 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
 .sponsor-tier h3{font:600 1.15rem/1.3 var(--heading);color:var(--navy);margin:0}
-.sponsor-tier ul{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.sponsor-tier ul{width:100%;display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.sponsor-tier .named-sponsors{flex-direction:column;align-items:center}
 .sponsor-tier li{width:clamp(8.5rem,13vw,11.5rem)}
 .sponsor-brand,.sponsor-vacancy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;min-height:6.8rem;text-align:center;background:white;border:1px solid var(--cloud);border-radius:6px}
 .sponsor-brand{padding:.7rem;text-decoration:none;color:var(--navy);font-weight:600}

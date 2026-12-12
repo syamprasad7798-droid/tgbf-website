@@ -167,7 +167,8 @@ function SponsorShowcase() {
     const cards = brands ? brands.map(([name, file, url]) =>
       `<li><a class="sponsor-brand" href="${esc(url)}"><img src="/assets/sponsor-${esc(file)}" alt="" loading="lazy"><span>${esc(name)}</span></a></li>`)
       : Array.from({length: slots}, (_,i) => `<li class="sponsor-vacancy"><span aria-hidden="true">◇</span>Open placement ${i+1}</li>`);
-    return `<div class="sponsor-tier"><h3>${esc(tier)}</h3><ul>${cards.join('')}</ul></div>`;
+    const heading = tier === 'Community Partner' ? 'Community Partners' : tier + (tier === 'Title' ? ' Sponsor' : ' Sponsors');
+    return `<div class="sponsor-tier"><h3>${esc(heading)}</h3><ul${brands ? ' class="named-sponsors"' : ''}>${cards.join('')}</ul></div>`;
   });
   return `<section class="sponsor-showcase pad" id="sponsors"><div class="wrap"><h2>${s.showcase}</h2><p>${s.tentative}</p>${rows.join('')}</div></section>`;
 }
