@@ -406,7 +406,15 @@ export const sponsorship = {
     ["Share your expertise", "Propose a speaker who can help founders solve a specific business problem."],
     ["Support new and women entrepreneurs", "Help create mentoring sessions and peer discussions for first-time founders and women in business."]
   ],
-  placeholderGroup: "Tentative sponsor logos by tier", placeholder: "Logo placeholder",
+  showcase: "Founding sponsor showcase",
+  tentative: "Tentative lineup · sponsorships to be confirmed",
+  sponsorRows: [
+    {tier:"Title", brands:[["RealOneInvest","realone.webp","https://realoneinvest.com/"]]},
+    {tier:"Platinum", brands:[["Articella","articella.svg","https://www.articella.com/"],["ZIV","ziv.svg","https://www.ziv.care/"]]},
+    {tier:"Gold", brands:[["Articella","articella.svg","https://www.articella.com/"],["Ziv Care","ziv.svg","https://www.ziv.care/"]]},
+    {tier:"Silver", slots:3},
+    {tier:"Community Partner", slots:5}
+  ],
   tiersTitle: "Annual sponsorship tiers", price: "[price to be confirmed]",
   tiers: [
     ["Title","Support the forum’s annual programme as a whole."],
