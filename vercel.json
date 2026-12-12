@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "SITE_URL=\"https://${VERCEL_PROJECT_PRODUCTION_URL:-$VERCEL_URL}\" node build.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": true
+}
