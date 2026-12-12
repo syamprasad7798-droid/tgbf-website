@@ -69,13 +69,6 @@ function CommitteeWheel() {
   </div></section>`;
 }
 
-function RetailFeature() {
-  return `<section id="retail-and-local-services" class="ivory pad" aria-labelledby="retail-heading"><div class="wrap">
-    ${kicker('Committee spotlight')}<h2 id="retail-heading">${esc(retail.name)}</h2>
-    <p>Whether you run a shop, teach dance, tutor students or coach a swim team, this committee brings local business owners together to share how they price their offerings, reach customers and earn repeat business.</p>
-    <a class="text-link" href="${retail.url}">Explore Retail &amp; Local Services</a>
-  </div></section>`;
-}
 function About(){return `<section id="about" class="ivory pad"><div class="wrap"><div class="about-grid"><div>${SectionHeading(c.about)}<p class="subtitle">${c.about.subtitle}</p><p>${c.about.intro}</p></div><img class="about-img" loading="lazy" src="/assets/about.jpg" alt="Colleagues discussing their work around a shared table" width="700" height="480"></div>${Audience()}</div></section>`;}
 function BenefitCard([name,...items],i){return `<article class="benefit">${icon(['growth','book','startup','people'][i])}<h3>${name}</h3>${list(items)}</article>`;}
 function Benefits(){return `<section id="benefits" class="pad"><div class="wrap">${SectionHeading(c.benefits)}<div class="four">${c.benefits.items.map(BenefitCard).join('')}</div><h3 class="strip-heading">${c.benefits.strip}</h3><div class="outcomes four">${c.benefits.outcomes.map(([title,desc])=>`<article><h4>${title}</h4><p>${desc}</p></article>`).join('')}</div></div></section>`;}
@@ -212,7 +205,7 @@ function Sponsorship() {
 }
 
 const routes = [
-  {url:'/',title:c.name,body:Hero()+About()+Vision()+Mission()+SponsorShowcase()+CommitteeWheel()+WomenFeature()+RetailFeature()+AnnualSummit()+SponsorBand()},
+  {url:'/',title:c.name,body:Hero()+About()+Vision()+Mission()+SponsorShowcase()+CommitteeWheel()+WomenFeature()+AnnualSummit()+SponsorBand()},
   {url:'/committees/',title:'Committees',body:PageIntro('Committees','Explore the proposed committees and the work each could lead as the forum takes shape.')+Directory()},
   ...committees.map(k=>({url:k.url,title:k.name,description:k.remit+'. Explore the proposed priorities of this TGBF committee.',body:Committee(k)})),
   {url:'/membership/',title:'Membership',body:PageIntro('Founding Membership','Help students, founders and business owners learn from one another.')+Pricing()+Benefits()+Guidance()+JoinForm()},
