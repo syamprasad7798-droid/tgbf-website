@@ -1,5 +1,5 @@
 import { writeFile, mkdir, copyFile } from 'node:fs/promises';
-import { content as c, pages, audienceDetails, committeeRecords, officers, officerRoles, membershipPlans } from './content.ts';
+import { content as c, sponsorship as s, pages, audienceDetails, committeeRecords, officers, officerRoles, membershipPlans } from './content.ts';
 
 const base = new URL(process.env.SITE_URL || 'https://telugu-global-business-forum.nettedbow1.chatgpt.site').origin;
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -95,7 +95,7 @@ function AnnualSummit() {
     </div>
   </section>`;
 }
-function Events(){return `<section id="events" class="pad"><div class="wrap">${SectionHeading(c.events)}<div class="events-head"><p>${c.events.intro}</p><div class="controls"><button aria-label="${c.ui.previous}" id="prev">‹</button><button aria-label="${c.ui.next}" id="next">›</button></div></div><div class="rail" role="region" aria-label="${c.events.title}" tabindex="0">${c.events.items.map(EventCard).join('')}</div></div></section>`;}
+function Events(){return `<section id="events" class="pad"><div class="wrap">${SectionHeading(c.events)}<div class="events-head"><p>${c.events.intro}</p><div class="controls"><button aria-label="${c.ui.previous}" id="prev">‹</button><button aria-label="${c.ui.next}" id="next">›</button></div></div><div class="rail" role="region" aria-label="${c.events.title}" tabindex="0">${c.events.items.map(EventCard).join('')}</div><a class="text-link" href="/sponsorship/#sponsor-event">${s.eventLink}</a></div></section>`;}
 function JoinForm(){const f=c.form;const input=(key,type,auto,required=true)=>`<label>${f[key]}<input type="${type}" name="${key}" autocomplete="${auto}" ${required?'required':''}></label>`;return `<section class="dark pad" id="join"><div class="wrap join-grid"><div>${SectionHeading(c.join)}<p>${c.join.intro}</p><div class="chips">${c.join.roles.map(r=>`<button type="button" data-role="${r}">${r}</button>`).join('')}</div><h3>${c.join.end}</h3><p>${c.join.verbs}</p></div><form id="membership" class="form" action="/api/join" method="post"><h3>${f.heading}</h3><p data-preview>${f.preview}</p><div class="fields"><label class="wide">Membership plan<select name="plan" required><option value="">Select a plan</option>${membershipPlans.map(plan=>`<option value="${plan.name}">${plan.name} — ${plan.price} USD ${plan.term}</option>`).join('')}</select></label>${input('name','text','name')}${input('email','email','email')}${input('phone','tel','tel')}${input('location','text','off')}<label>${f.role}<select required name="role">${options(c.join.roles)}</select></label>${input('company','text','organization',false)}<label class="wide">${f.need}<select name="need" required>${options(c.join.needs)}</select></label><label class="wide">${f.message}<textarea name="message" rows="3"></textarea></label></div><label class="check"><input type="checkbox" name="consent" required>${f.consent}</label><button class="btn gold">${f.submit}</button><p role="status"></p></form></div></section>`;}
 function ContactDetails(){
   const {phone,contactEmail}=c.footer;
@@ -165,11 +165,48 @@ function Committee(k){
 function Contact(){
   return `<section class="pad"><div class="wrap contact-grid"><article><h2>Membership enquiries</h2><p>Use the founding membership interest form to introduce yourself and share how you would like to participate.</p>${button('Membership interest form','/membership/#join')}</article><article><h2>General enquiries</h2>${ContactDetails()}</article></div></section>`;
 }
+function SponsorCards(items) {
+  return `<div class="sponsor-cards">${items.map(([title,description]) =>
+    `<article class="benefit"><h3>${esc(title)}</h3><p>${esc(description)}</p></article>`).join('')}</div>`;
+}
+function SponsorBand() {
+  return `<section class="ivory sponsor-band"><div class="wrap"><div><h2>${s.title}</h2><p>${s.value}</p></div>${button(s.opportunities,'/sponsorship/')}</div></section>`;
+}
+function SponsorForm() {
+  const fields = [['name',c.form.name,'text','name'],['company',c.form.company.replace(' (optional)',''),'text','organization'],['email',c.form.email,'email','email'],['phone',c.form.phone,'tel','tel'],['country',s.country,'text','country-name']];
+  const choices = [s.tiers.map(t=>t[0]),c.events.items,s.programs.map(p=>p[0])];
+  return `<section id="enquiry" class="dark pad"><div class="wrap join-grid"><div><h2>${s.formTitle}</h2><p id="sponsor-preview">${s.preview}</p>${ContactDetails()}</div>
+    <form id="sponsor-preview-form" class="form" aria-labelledby="sponsor-form-title" aria-describedby="sponsor-preview">
+    <h3 id="sponsor-form-title">${s.formTitle}</h3><div class="fields">
+    ${fields.map(([key,label,type,auto])=>`<label>${esc(label)}<input name="${key}" type="${type}" autocomplete="${auto}" required></label>`).join('')}
+    <label>${s.interest}<select name="interest" required><option value="">${c.form.choose}</option>${choices.map((group,i)=>`<optgroup label="${s.groups[i]}">${group.map(name=>`<option value="${esc(s.groups[i]+' — '+name)}">${esc(name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    <label class="wide">${s.message}<textarea name="message" rows="4"></textarea></label></div>
+    <label class="check"><input type="checkbox" required>${s.consent}</label>
+    <button class="btn gold" type="button" data-check-preview data-message="${esc(s.checked)}">${s.check}</button><p role="status"></p></form></div></section>`;
+}
+function Sponsorship() {
+  const section=(title,body,classes='',id='')=>`<section ${id?'id="'+id+'"':''} class="pad ${classes}"><div class="wrap"><h2>${title}</h2>${body}</div></section>`;
+  const comparison=`<p class="table-hint">${s.scrollHint}</p><div class="sponsor-table" role="region" aria-label="${s.caption}" tabindex="0"><table><caption>${s.caption}</caption>
+    <thead><tr><th scope="col">Planned benefit</th>${s.tiers.map(([name])=>`<th scope="col">${name}</th>`).join('')}</tr></thead><tbody>
+    ${s.comparison.map(([name,...values])=>`<tr><th scope="row">${name}</th>${values.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const hero=`<section class="page-intro dark"><div class="wrap">${kicker('Sponsorship')}<h1>${s.title}</h1><p>${s.value}</p><div class="actions">${button(s.enquire,'#enquiry')}${button(s.opportunities,'#opportunities','outline')}</div></div></section>`;
+  return hero
+    +section(s.whyTitle,`<p>${s.note}</p>`+SponsorCards(s.reasons))
+    +section(s.tiersTitle,`<div class="sponsor-cards tiers">${s.tiers.map(([name,about])=>`<article class="benefit"><h3>${name}</h3><p>${about}</p><strong>${s.price}</strong></article>`).join('')}</div>`+comparison,'ivory','opportunities')
+    +section(s.eventsTitle,SponsorCards(c.events.items.map(name=>[name,c.events.date])),'','sponsor-event')
+    +section(s.programsTitle,SponsorCards(s.programs),'ivory')
+    +section(s.extrasTitle,list(s.extras))
+    +section(s.stepsTitle,`<ol class="sponsor-steps">${s.steps.map(([name,detail])=>`<li><strong>${name}</strong><p>${detail}</p></li>`).join('')}</ol>`,'ivory')
+    +section(s.faqTitle,s.faq.map(([q,a])=>`<details class="sponsor-faq"><summary>${q}</summary><p>${a}</p></details>`).join(''))
+    +SponsorForm();
+}
+
 const routes = [
-  {url:'/',title:c.name,body:Hero()+About()+Vision()+Mission()+CommitteeWheel()+WomenFeature()+RetailFeature()+AnnualSummit()},
+  {url:'/',title:c.name,body:Hero()+About()+Vision()+Mission()+CommitteeWheel()+WomenFeature()+RetailFeature()+AnnualSummit()+SponsorBand()},
   {url:'/committees/',title:'Committees',body:PageIntro('Committees','Explore the proposed committees and the work each could lead as the forum takes shape.')+Directory()},
   ...committees.map(k=>({url:k.url,title:k.name,description:k.remit+'. Explore the proposed priorities of this TGBF committee.',body:Committee(k)})),
   {url:'/membership/',title:'Membership',body:PageIntro('Founding Membership','Help students, founders and business owners learn from one another.')+Pricing()+Benefits()+Guidance()+JoinForm()},
+  {url:'/sponsorship/',title:'Sponsorship',description:s.value,body:Sponsorship()},
   {url:'/events/',title:'Events',body:PageIntro('Events','Explore the gatherings proposed for founders, investors, students and industry leaders.')+AnnualSummit()+Events()},
   {url:'/contact/',title:'Contact',body:PageIntro('Contact','Get in touch about founding membership, mentorship or committee participation.')+Contact()}
 ];

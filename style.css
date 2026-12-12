@@ -93,3 +93,21 @@ header{position:fixed;inset:0 0 auto;z-index:9;color:white;background:linear-gra
 .directory-grid .officer-photo{width:6rem}
 .officer-list strong{font:600 1.1rem/1.4 var(--heading)}
 @media(max-width:380px){.directory-grid .officer{align-items:flex-start;flex-direction:column}}
+
+.sponsor-band{padding:clamp(2rem,5vw,4rem) 0}
+.sponsor-band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.sponsor-band h2,.sponsor-band p{margin:0 0 .5rem}
+.sponsor-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.sponsor-cards .benefit{background:white}.sponsor-cards p{margin:.75rem 0}
+.sponsor-cards.tiers{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.sponsor-table{max-width:100%;overflow-x:auto;margin-top:1rem}
+.sponsor-table table{width:100%;min-width:55rem;border-spacing:0;background:white;font-size:1rem}
+.sponsor-table caption{text-align:left;font-weight:700;padding:1rem 0;background:var(--ivory)}
+.sponsor-table th,.sponsor-table td{text-align:left;vertical-align:top;border-bottom:1px solid var(--cloud);padding:.85rem}
+.sponsor-table th:first-child{position:sticky;left:0;width:9rem;background:var(--ivory)}
+.sponsor-table thead th,.sponsor-table thead th:first-child{background:var(--navy);color:white}
+.sponsor-faq{max-width:52rem;border-bottom:1px solid var(--cloud)}
+.sponsor-faq summary{padding:1rem 0;cursor:pointer;font-weight:600}
+.sponsor-steps{padding-left:1.5rem}.sponsor-steps p{margin:.25rem 0 1rem}
+.table-hint{display:none}
+@media(max-width:64rem){.table-hint{display:block;margin-top:1.5rem}}

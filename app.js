@@ -67,6 +67,16 @@ for(const [btn,direction] of [[prev,-1],[next,1]]){
 rail.addEventListener('scroll',updateCarousel,{passive:true});new ResizeObserver(updateCarousel).observe(rail);
 }
 for(const current of document.forms) {
+  if (current.id === 'sponsor-preview-form') {
+    current.addEventListener('submit', e => e.preventDefault());
+    const check = current.querySelector('[data-check-preview]');
+    const status = current.querySelector('[role=status]');
+    check.addEventListener('click', () => {
+      status.textContent = current.reportValidity() ? check.dataset.message : '';
+    });
+    current.addEventListener('input', () => { status.textContent = ''; });
+    continue;
+  }
   const membership=current===form;
   if(connected[current.id])current.querySelector('[data-preview]')?.remove();
   current.addEventListener('submit',async e=>{

@@ -26,7 +26,7 @@ export const content = {
 };
 
 export const pages = {
-  nav: [["Home","/"],["Committees","/committees/"],["Membership","/membership/"],["Events","/events/"],["Contact","/contact/"]],
+  nav: [["Home","/"],["Committees","/committees/"],["Membership","/membership/"],["Sponsorship","/sponsorship/"],["Events","/events/"],["Contact","/contact/"]],
   founder: {name:"Srinivasulu Mupparaju", title:"Founder and CEO of RealOneInvest · Member of Forbes Business Council", intro:"Srinivasulu “Srini” Mupparaju is a healthcare investor, the founder and CEO of RealOneInvest, and a 2026 member of Forbes Business Council. He started the Telugu Global Business Forum to bring people together and help them build businesses."},
   mission: [
     "Give aspiring founders a place to exchange ideas with people who have started businesses.",
@@ -393,3 +393,56 @@ export const officerRoles = ["Chairperson", "Vice Chair", "Secretary", "Treasure
 // Key confirmed officers by committee name, then role, using { name, photo }.
 export const officers = {};
 export const membershipPlans = [{name:"Annual", price:"$99", term:"per year"}, {name:"Lifetime", price:"$999", term:"one-time"}];
+
+export const sponsorship = {
+  title: "Become a Founding Sponsor",
+  value: "Help founders find mentors, reach customers and learn from other business owners.",
+  note: "TGBF is a proposed nonprofit. These opportunities and benefits are planned. The forum and each sponsor would agree on the details before making a commitment.",
+  enquire: "Enquire now", opportunities: "View opportunities", eventLink: "Sponsor this event",
+  whyTitle: "Why sponsor?",
+  reasons: [
+    ["Reach founders and business owners", "Meet people working through the practical questions of starting and growing a business."],
+    ["Build brand visibility", "Introduce your organisation through agreed placements in forum communications and event materials."],
+    ["Share your expertise", "Propose a speaker who can help founders solve a specific business problem."],
+    ["Support new and women entrepreneurs", "Help create mentoring sessions and peer discussions for first-time founders and women in business."]
+  ],
+  tiersTitle: "Annual sponsorship tiers", price: "[price to be confirmed]",
+  tiers: [
+    ["Title","Support the forum’s annual programme as a whole."],
+    ["Platinum","Build a presence across a selection of flagship gatherings."],
+    ["Gold","Connect with founders around a particular business topic."],
+    ["Silver","Support a selected gathering and its participants."],
+    ["Community Partner","Contribute local expertise, outreach or in-kind support."]
+  ],
+  caption: "Planned annual benefits by tier", scrollHint: "Scroll across to compare tiers.",
+  comparison: [
+    ["Logo placement","Lead recognition","Prominent recognition","Programme materials","Selected event materials","Partner listing"],
+    ["Event passes","Allocation by agreement","Allocation by agreement","Allocation by agreement","Selected event","By arrangement"],
+    ["Speaking slot","Keynote considered","Panel considered","Session considered","By arrangement","By arrangement"],
+    ["Booth","Priority space considered","Exhibit space considered","Shared space considered","By arrangement","By arrangement"],
+    ["Newsletter mentions","Lead acknowledgement","Sponsor feature","Programme mention","Event mention","Partner mention"],
+    ["Social mentions","Campaign recognition","Sponsor feature","Programme mention","Event mention","Partner mention"],
+    ["Committee involvement","Cross-programme discussion","Programme collaboration","Relevant committee","Event planning input","Community outreach"]
+  ],
+  eventsTitle: "Sponsor an event", programsTitle: "Sponsor a program",
+  programs: [
+    ["Women in Business","Support peer connections and practical guidance for women starting or growing a business."],
+    ["Student Startup Challenge","Help students test an idea, practise a pitch and learn from founder feedback."],
+    ["Technology & AI","Support discussions about applying new tools to everyday business problems."],
+    ["Mentorship","Help early-stage founders connect with experienced business owners."]
+  ],
+  extrasTitle: "Event add-ons", extras: ["Lunch","Networking reception","Badges and lanyards","Awards"],
+  stepsTitle: "How it works",
+  steps: [["Enquire","Tell us what you would like to support."],["Discuss","Explore the audience, format and available opportunities with the forum."],["Confirm","Agree in writing on the contribution, benefits and timing."],["Get recognised","The forum would recognise your support through the agreed channels."]],
+  faqTitle: "Frequently asked questions",
+  faq: [
+    ["Can we create a custom package?","Yes. Tell us which event, program or audience interests you so we can discuss a suitable combination."],
+    ["Can we offer in-kind support?","We welcome enquiries about venues, equipment, meals and professional services. The forum would confirm what is useful for each activity."],
+    ["How would payment work?","Pricing and payment arrangements would be confirmed in writing. This page does not collect payment."],
+    ["When would benefits start?","The agreed sponsorship terms would set the start date and delivery schedule for each benefit."]
+  ],
+  formTitle: "Sponsorship enquiry", preview: "Preview only. This form does not send your details. Email or call the forum to make an enquiry.",
+  groups: ["Annual tier","Event","Program"], country: "Country", interest: "Sponsorship interest", message: "Message",
+  consent: "I agree to be contacted by TGBF about this sponsorship enquiry.",
+  check: "Check preview", checked: "Preview checked. Your details have not been sent. Please email or call TGBF to enquire."
+};
